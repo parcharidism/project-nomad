@@ -1,0 +1,18 @@
+name: Συγχρονισμός με το αρχικό αποθετήριο
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Συγχρονισμός
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh repo sync ${{ github.repository }} --source Crosstalk-Solutions/project-nomad --branch main
